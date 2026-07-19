@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Watch Compass</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Your private watchlist guide</p>
+        <h1>Watch Compass</h1>
+      </div>
+      <span class="privacy-pill">Local only</span>
+    </header>
+
+    <section id="importPanel" class="import-panel">
+      <div class="import-copy">
+        <p class="kicker">Start with Netflix</p>
+        <h2>Turn your viewing history into something useful.</h2>
+        <p>Your CSV is analyzed inside this browser. It is never uploaded or added to the app.</p>
+      </div>
+      <label id="dropZone" class="drop-zone">
+        <input id="fileInput" type="file" accept=".csv,text/csv">
+        <span class="drop-icon">↓</span>
+        <strong>Choose your Netflix CSV</strong>
+        <span>or drop it here</span>
+      </label>
+      <p id="importError" class="error" role="alert"></p>
+    </section>
+
+    <section id="dashboard" class="dashboard" hidden>
+      <div class="dashboard-head">
+        <div>
+          <p class="kicker">Netflix history</p>
+          <h2 id="welcomeTitle">Your watching, decoded.</h2>
+          <p id="dateRange" class="muted"></p>
+        </div>
+        <div class="dashboard-actions">
+          <label class="ghost-button file-button">
+            <input id="fandangoInput" type="file" accept=".csv,text/csv">
+            <span id="fandangoButtonText">Add Fandango library</span>
+          </label>
+          <label class="ghost-button file-button">
+            <input id="primeInput" type="file" accept=".csv,text/csv">
+            <span id="primeButtonText">Add Prime watch history</span>
+          </label>
+          <button id="replaceFile" class="ghost-button" type="button">Replace Netflix file</button>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card coral"><span>Plays</span><strong id="totalPlays">0</strong></article>
+        <article class="stat-card blue"><span>Distinct titles</span><strong id="uniqueTitles">0</strong></article>
+        <article class="stat-card gold"><span>Series episodes</span><strong id="episodeCount">0</strong></article>
+        <article class="stat-card green"><span>Active days</span><strong id="activeDays">0</strong></article>
+        <article class="stat-card purple"><span>Movies owned</span><strong id="ownedMovies">0</strong></article>
+        <article class="stat-card orange"><span>Prime titles watched</span><strong id="primeWatched">0</strong></article>
+      </div>
+
+      <div class="content-grid">
+        <article class="panel wide search-panel">
+          <div class="panel-heading search-heading">
+            <div><p class="kicker">Find a title</p><h3>Have I seen or owned it?</h3></div>
+            <span id="searchSummary" class="mini-badge">5,753 records ready</span>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="librarySearch" type="search" placeholder="Search for a movie or show…" autocomplete="off">
+          </label>
+          <div class="genre-search-row">
+            <label>
+              <span>Browse by genre</span>
+              <select id="searchGenreFilter"><option value="">Connect TMDB to load genres</option></select>
+            </label>
+            <button id="searchGenreButton" class="ghost-button" type="button">Search genre</button>
+          </div>
+          <div id="searchResults" class="search-results" aria-live="polite">
+            <p class="search-empty">Start typing a title to search Netflix, Prime Video, and Fandango.</p>
+          </div>
+        </article>
+
+        <article class="panel wide discover-panel">
+          <div class="panel-heading discover-heading">
+            <div><p class="kicker">Unseen movie discovery</p><h3>Find something genuinely new</h3></div>
+            <span id="tmdbStatus" class="mini-badge">TMDB not connected</span>
+          </div>
+
+          <div id="tmdbSetup" class="tmdb-setup">
+            <div>
+              <strong>Connect The Movie Database</strong>
+              <p>Your free API Read Access Token stays in this browser session and is never added to the project.</p>
+            </div>
+            <div class="token-row">
+              <input id="tmdbToken" type="password" placeholder="Paste TMDB API Read Access Token" autocomplete="off">
+              <button id="connectTmdb" class="primary-button" type="button">Connect</button>
+            </div>
+            <p id="tmdbError" class="error" role="alert"></p>
+          </div>
+
+          <div id="recommendationControls" class="recommendation-controls" hidden>
+            <label>Genre<select id="genreFilter"><option value="">Any genre</option></select></label>
+            <label>Released after<select id="yearFilter"><option value="">Any year</option><option value="2020">2020</option><option value="2010">2010</option><option value="2000">2000</option><option value="1990">1990</option><option value="1980">1980</option></select></label>
+            <label>Minimum rating<select id="ratingFilter"><option value="6">6+</option><option value="7" selected>7+</option><option value="8">8+</option></select></label>
+            <div class="recommendation-actions">
+              <button id="personalizedRecommendations" class="primary-button" type="button">Based on my history</button>
+              <button id="findRecommendations" class="ghost-button" type="button">Browse by filters</button>
+            </div>
+          </div>
+          <p id="personalizationNote" class="personalization-note" hidden></p>
+          <div id="movieRecommendations" class="movie-grid">
+            <p class="search-empty">Connect TMDB to search its movie catalog against your 5,753 local records.</p>
+          </div>
+          <footer class="tmdb-credit">
+            <a href="https://www.themoviedb.org" target="_blank" rel="noreferrer" aria-label="The Movie Database">
+              <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg" alt="TMDB">
+            </a>
+            <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+          </footer>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-heading">
+            <div><p class="kicker">Your rhythm</p><h3>Viewing by year</h3></div>
+            <span id="peakYear" class="mini-badge"></span>
+          </div>
+          <div id="yearChart" class="bar-chart" aria-label="Viewing activity by year"></div>
+        </article>
+
+        <article class="panel">
+          <p class="kicker">Comfort television</p>
+          <h3>Your most-watched series</h3>
+          <ol id="topSeries" class="rank-list"></ol>
+        </article>
+
+        <article class="panel recommendation-panel">
+          <p class="kicker">Pick for tonight</p>
+          <h3 id="pickTitle">Ready when you are</h3>
+          <p id="pickReason" class="muted"></p>
+          <button id="anotherPick" class="primary-button" type="button">Give me another</button>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-heading">
+            <div><p class="kicker">Recently watched</p><h3>Your latest titles</h3></div>
+          </div>
+          <div id="recentTitles" class="title-chips"></div>
+        </article>
+      </div>
+
+      <aside class="next-service">
+        <div><p class="kicker">Connected sources</p><h3>Netflix + Fandango + Prime Video</h3></div>
+        <p>Netflix and Prime provide viewing signals; Fandango supplies the verified owned-movie library.</p>
+      </aside>
+    </section>
+  </main>
+  <script src="user-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
