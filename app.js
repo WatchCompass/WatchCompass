@@ -74,6 +74,11 @@ function normalizeTitle(title) {
     .trim();
 }
 
+function isGenericEpisodeLabel(title) {
+  return /^[\s:;,.–—-]*(?:episode|chapter|part)\s*(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b/i
+    .test(String(title || '').trim());
+}
+
 function buildSearchIndex() {
   const index = new Map();
   const add = (title, source) => {
@@ -298,7 +303,7 @@ async function findRecommendations() {
 function selectRecommendationSeeds() {
   const movies = new Map();
   for (const item of currentAnalysis?.sorted || []) {
-    if (baseSeries(item.title)) continue;
+    if (baseSeries(item.title) || isGenericEpisodeLabel(item.title)) continue;
     const key = normalizeTitle(item.title);
     if (!key) continue;
     if (!movies.has(key)) movies.set(key, { title: item.title, count: 0, latest: item.date });
